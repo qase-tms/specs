@@ -16,7 +16,7 @@ function go() {
   local version=${1:-v1}
 
   rm -rf "${version}/sdk/go/*"
-  openapi generate -i /specs/src.yaml -g go -o sdk/go -c /sdk/go.yml "${version}"
+  openapi generate -i /specs/src.yaml -g go -t sdk/templates/go -o sdk/go -c /sdk/go.yml "${version}"
   goimports -local qase -w "${version}/sdk/go/"
 }
 
@@ -26,7 +26,13 @@ function php() {
   rm -rf "${version}/sdk/php"
   mkdir "${version}/sdk/php"
   cp "${version}/sdk/templates/php-openapi-generator-ignore" "${version}/sdk/php/.openapi-generator-ignore"
-  openapi generate -i /specs/src.yaml -g php -o sdk/php -c sdk/php.yml "${version}"
+  openapi generate -i /specs/src.yaml -g php -t sdk/templates/php -o sdk/php -c sdk/php.yml "${version}"
+
+  # FormDataProcessor flattens 'file[]' into 'file[][0]', which the API rejects with 500.
+  local attachments="${version}/sdk/php/src/Api/AttachmentsApi.php"
+  if [[ -f "$attachments" ]]; then
+    perl -pi -e "s/'file\[\]' => \\\$file/'file' => \\\$file/" "$attachments"
+  fi
 }
 
 function typescript() {
@@ -44,7 +50,7 @@ function java() {
   rm -rf "${version}/sdk/java"
   mkdir -p "${version}/sdk/java"
   cp "${version}/sdk/templates/java-openapi-generator-ignore" "${version}/sdk/java/.openapi-generator-ignore"
-  openapi generate -i /specs/src.yaml -g java -t sdk/templates -c /sdk/java.yml -o sdk/java --additional-properties=apiPackage=io.qase.client.${version}.api --additional-properties=modelPackage=io.qase.client.${version}.models "${version}"
+  openapi generate -i /specs/src.yaml -g java -t sdk/templates/java -c /sdk/java.yml -o sdk/java --additional-properties=apiPackage=io.qase.client.${version}.api --additional-properties=modelPackage=io.qase.client.${version}.models "${version}"
 }
 
 function csharp() {
@@ -53,7 +59,7 @@ function csharp() {
   rm -rf "${version}/sdk/csharp"
   mkdir -p "${version}/sdk/csharp"
   cp "${version}/sdk/templates/csharp-openapi-generator-ignore" "${version}/sdk/csharp/.openapi-generator-ignore"
-  openapi generate -i /specs/src.yaml -g csharp -t sdk/templates -c /sdk/csharp.yml -o sdk/csharp "${version}"
+  openapi generate -i /specs/src.yaml -g csharp -t sdk/templates/csharp -c /sdk/csharp.yml -o sdk/csharp "${version}"
 }
 
 function cpp() {
@@ -70,7 +76,7 @@ function python() {
   rm -rf "${version}/sdk/python"
   mkdir -p "${version}/sdk/python"
   cp "${version}/sdk/templates/python-openapi-generator-ignore" "${version}/sdk/python/.openapi-generator-ignore"
-  openapi generate -i /specs/src.yaml -g python -t sdk/templates -o sdk/python --additional-properties=packageName=qase.api_client_${version} "${version}"
+  openapi generate -i /specs/src.yaml -g python -t sdk/templates/python -o sdk/python --additional-properties=packageName=qase.api_client_${version} "${version}"
 }
 
 function openapi() {
@@ -89,7 +95,7 @@ function openapi() {
     -v "$(pwd)/${version}/parameters:/specs/parameters" \
     -v "$(pwd)/${version}/src.yaml:/specs/src.yaml" \
     -v "$(pwd)/${version}/sdk:/sdk" \
-    openapitools/openapi-generator-cli:v7.25.0 "${args[@]}"
+    openapitools/openapi-generator-cli:v7.28.0 "${args[@]}"
 }
 
 __default() { help; }

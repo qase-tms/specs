@@ -15,7 +15,8 @@ function validate() {
 function go() {
   local version=${1:-v1}
 
-  rm -rf "${version}/sdk/go/*"
+  rm -rf "${version}/sdk/go"
+  mkdir -p "${version}/sdk/go"
   openapi generate -i /specs/src.yaml -g go -t sdk/templates/go -o sdk/go -c /sdk/go.yml "${version}"
   goimports -local qase -w "${version}/sdk/go/"
 }

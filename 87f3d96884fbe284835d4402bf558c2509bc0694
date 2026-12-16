@@ -1,0 +1,41 @@
+testops-api/Taskfile
+  s_69e611107e341c::t_3a0d5d2f564872 98
+  s_69e611107e341c::t_b96eb57abf7b1a 30-35
+  s_69e611107e341c::t_31d63e55392a9b 19,29,53,62,79
+testops-api/v1/sdk/templates/csharp/partial_header.mustache
+  s_69e611107e341c::t_b3c0aeb68b618c 1-17
+testops-api/v1/sdk/templates/go/partial_header.mustache
+  s_69e611107e341c::t_18c8b2da1a541c 1-18
+testops-api/v1/sdk/templates/java/licenseInfo.mustache
+  s_69e611107e341c::t_6560be43ce57d1 1-11
+testops-api/v1/sdk/templates/php/partial_header.mustache
+  s_69e611107e341c::t_c935918229a0f0 1-18
+testops-api/v1/sdk/templates/python/partial_header.mustache
+  s_69e611107e341c::t_99d4c8a1a1948a 1-19
+testops-api/v2/sdk/templates/csharp/partial_header.mustache
+  s_69e611107e341c::t_237cfa0968d9d0 1-17
+testops-api/v2/sdk/templates/go/partial_header.mustache
+  s_69e611107e341c::t_7a1d34fc254ee3 1-18
+testops-api/v2/sdk/templates/java/licenseInfo.mustache
+  s_69e611107e341c::t_09564ad2bf8462 1-11
+testops-api/v2/sdk/templates/php/partial_header.mustache
+  s_69e611107e341c::t_a694a1475de5b1 1-18
+testops-api/v2/sdk/templates/python/partial_header.mustache
+  s_69e611107e341c::t_d2eb0090c8803b 1-19
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "87f3d96884fbe284835d4402bf558c2509bc0694",
+  "prompts": {},
+  "sessions": {
+    "s_69e611107e341c": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "684901a6-9097-4079-8bdc-034987089df7",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Dmitrii Gridnev <dgridnev@qase.io>"
+    }
+  }
+}

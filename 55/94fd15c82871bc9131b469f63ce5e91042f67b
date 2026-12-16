@@ -1,9 +1,12 @@
 testops-api/v1/schemas/TestCase.create.yaml
   s_588e82f19dec02::t_084f6c340c9558 24-25
+  s_4f1dce21d45e5a::t_9bac505d83f6d0 24-25
 testops-api/v1/schemas/TestCase.update.yaml
   s_588e82f19dec02::t_2ead0315c795ed 24-25
+  s_4f1dce21d45e5a::t_9bac505d83f6d0 24-25
 testops-api/v1/schemas/TestCase.yaml
   s_588e82f19dec02::t_baca2e1e147ef7 29-30
+  s_4f1dce21d45e5a::t_9bac505d83f6d0 29-30
 ---
 {
   "schema_version": "authorship/3.0.0",
@@ -11,6 +14,14 @@ testops-api/v1/schemas/TestCase.yaml
   "base_commit_sha": "5594fd15c82871bc9131b469f63ce5e91042f67b",
   "prompts": {},
   "sessions": {
+    "s_4f1dce21d45e5a": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ffe1933f-abb4-43f2-9dd8-4170802c0463",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Sergey Skaridov <s.skaridov@gmail.com>"
+    },
     "s_588e82f19dec02": {
       "agent_id": {
         "tool": "claude",

@@ -21,6 +21,8 @@ properties:
     type: integer
   is_flaky:
     type: integer
+  is_muted:
+    type: boolean
   suite_id:
     type: integer
     format: int64

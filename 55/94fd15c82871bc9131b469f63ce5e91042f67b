@@ -1,0 +1,23 @@
+testops-api/v1/schemas/TestCase.create.yaml
+  s_588e82f19dec02::t_084f6c340c9558 24-25
+testops-api/v1/schemas/TestCase.update.yaml
+  s_588e82f19dec02::t_2ead0315c795ed 24-25
+testops-api/v1/schemas/TestCase.yaml
+  s_588e82f19dec02::t_baca2e1e147ef7 29-30
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "5594fd15c82871bc9131b469f63ce5e91042f67b",
+  "prompts": {},
+  "sessions": {
+    "s_588e82f19dec02": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "3895aff3-a88c-4abc-993a-7f567713d198",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "Sergey Skaridov <s.skaridov@gmail.com>"
+    }
+  }
+}

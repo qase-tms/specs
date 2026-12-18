@@ -29,5 +29,7 @@ Thumbs.db
 # Store only source files in repo
 api.yaml
 
-# Generated files
-**/sdk/*
+# Generated SDKs: ignore the output folders only.
+# Generator configs (sdk/*.yml) and sdk/templates/ are tracked.
+**/sdk/*/
+!**/sdk/templates/

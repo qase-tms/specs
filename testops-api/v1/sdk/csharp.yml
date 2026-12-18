@@ -1,0 +1,5 @@
+library: generichost
+packageName: Qase.ApiClient.V1
+targetFramework: netstandard2.0
+nullableReferenceTypes: true
+disallowAdditionalPropertiesIfNotPresent: false

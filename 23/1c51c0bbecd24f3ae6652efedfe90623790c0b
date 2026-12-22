@@ -1,0 +1,35 @@
+testops-api/v1/schemas/ReviewComment.create.yaml
+  s_58d4f70b1a2328::t_3c7dc77332e04e 1-16
+testops-api/v1/schemas/ReviewComment.update.yaml
+  s_58d4f70b1a2328::t_78870a488ca7ab 1-19
+testops-api/v1/parameters/CommentHash.yaml
+  s_58d4f70b1a2328::t_e7d05909a34c51 1-7
+testops-api/v1/paths/review_comment.yaml
+  s_58d4f70b1a2328::t_b073ee81c45bf0 1-73
+testops-api/v1/schemas/responses/ReviewCommentListResponse.yaml
+  s_58d4f70b1a2328::t_c9312e0a059991 1-17
+testops-api/v1/schemas/responses/ReviewCommentResponse.yaml
+  s_58d4f70b1a2328::t_233db3b8f99288 1-6
+testops-api/v1/schemas/ReviewComment.yaml
+  s_58d4f70b1a2328::t_fa1bc99fb9c6a4 1-25
+testops-api/v1/paths/review_comments.yaml
+  s_58d4f70b1a2328::t_0e790b16a657b3 1-71
+testops-api/v1/src.yaml
+  s_58d4f70b1a2328::t_d4667cf8a2dd43 159-162,239-241,301-302,328
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "231c51c0bbecd24f3ae6652efedfe90623790c0b",
+  "prompts": {},
+  "sessions": {
+    "s_58d4f70b1a2328": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "3315a1d9-7bc0-44db-8c78-c4f5b1343423",
+        "model": "claude-fable-5-2"
+      },
+      "human_author": "Sergey Skaridov <s.skaridov@gmail.com>"
+    }
+  }
+}

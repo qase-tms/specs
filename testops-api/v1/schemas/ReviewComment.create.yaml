@@ -1,0 +1,16 @@
+type: object
+properties:
+  content:
+    type: string
+    minLength: 1
+    maxLength: 5000
+    description: Comment text in Markdown.
+  attachments:
+    type: array
+    maxItems: 10
+    items:
+      type: string
+    description: >-
+      Hashes of files uploaded earlier to the same project with the
+      attachment API (see `POST /attachment/{code}`).
+required: [ content ]

@@ -156,6 +156,10 @@ paths:
     $ref: './paths/reviews.yaml'
   /review/{code}/{id}:
     $ref: './paths/review.yaml'
+  /review/{code}/{id}/comment:
+    $ref: './paths/review_comments.yaml'
+  /review/{code}/{id}/comment/{hash}:
+    $ref: './paths/review_comment.yaml'
   /review/{code}/bulk:
     $ref: './paths/review_bulk.yaml'
   /run/{code}:
@@ -232,6 +236,9 @@ components:
     ReviewCreate: { $ref: './schemas/Review.create.yaml' }
     ReviewUpdate: { $ref: './schemas/Review.update.yaml' }
     ReviewBulk: { $ref: './schemas/Review.bulk.yaml' }
+    ReviewComment: { $ref: './schemas/ReviewComment.yaml' }
+    ReviewCommentCreate: { $ref: './schemas/ReviewComment.create.yaml' }
+    ReviewCommentUpdate: { $ref: './schemas/ReviewComment.update.yaml' }
     Run: { $ref: './schemas/Run.yaml' }
     RunCreate: { $ref: './schemas/Run.create.yaml' }
     RunPublic: { $ref: './schemas/Run.public.yaml' }
@@ -291,6 +298,8 @@ components:
     ReviewResponse: { $ref: './schemas/responses/ReviewResponse.yaml' }
     ReviewListResponse: { $ref: './schemas/responses/ReviewListResponse.yaml' }
     ReviewBulkResponse: { $ref: './schemas/responses/ReviewBulkResponse.yaml' }
+    ReviewCommentResponse: { $ref: './schemas/responses/ReviewCommentResponse.yaml' }
+    ReviewCommentListResponse: { $ref: './schemas/responses/ReviewCommentListResponse.yaml' }
     RunCompleteResponse: { $ref: './schemas/responses/RunCompleteResponse.yaml' }
     RunResponse: { $ref: './schemas/responses/RunResponse.yaml' }
     RunListResponse: { $ref: './schemas/responses/RunListResponse.yaml' }
@@ -316,6 +325,7 @@ components:
 
   parameters:
     Code: { $ref: './parameters/Code.yaml' }
+    CommentHash: { $ref: './parameters/CommentHash.yaml' }
     ExtendRuns: { $ref: './parameters/extend/Runs.yaml' }
     Hash: { $ref: './parameters/Hash.yaml' }
     Id: { $ref: './parameters/Id.yaml' }

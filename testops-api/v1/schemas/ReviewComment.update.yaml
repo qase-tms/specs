@@ -1,0 +1,19 @@
+type: object
+description: At least one of `content` and `attachments` is required.
+properties:
+  content:
+    type: string
+    minLength: 1
+    maxLength: 5000
+    description: >-
+      Comment text in Markdown. Omit to leave the content unchanged.
+  attachments:
+    type: array
+    maxItems: 10
+    items:
+      type: string
+    description: >-
+      Hashes of files uploaded earlier to the same project with the
+      attachment API (see `POST /attachment/{code}`). When provided, replaces the current
+      attachment list; an empty array removes all attachments. Omit to leave
+      attachments unchanged.

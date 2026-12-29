@@ -1,0 +1,19 @@
+testops-api/Taskfile
+  s_284cb01ff68d9a::t_583157e5822258 55-59
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "d9378eb58688d2c8fd26b6699083858a094f8005",
+  "prompts": {},
+  "sessions": {
+    "s_284cb01ff68d9a": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d11c8233-e1c7-487d-8dff-b0cf94797693",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "prostoandrei <avaganov@qase.io>"
+    }
+  }
+}

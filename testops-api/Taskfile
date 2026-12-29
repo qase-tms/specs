@@ -55,7 +55,9 @@ function java() {
 
   # Update models must not start with empty collections: the API reads [] as "remove all",
   # so an update that sets only the title would also delete steps, tags and attachments.
-  find "${version}/sdk/java/src/main/java/io/qase/client/${version}/models" -name '*Update.java' \
+  # ReviewCaseData is a partial update too: a review sends only the case fields it changes.
+  find "${version}/sdk/java/src/main/java/io/qase/client/${version}/models" \
+    \( -name '*Update.java' -o -name 'ReviewCaseData.java' \) \
     -exec perl -pi -e 's/^(  private (?:List|Set|Map)<.+> \w+) = new \w+<>\(\);$/$1;/' {} +
 }
 

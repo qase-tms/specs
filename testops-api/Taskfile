@@ -52,6 +52,11 @@ function java() {
   mkdir -p "${version}/sdk/java"
   cp "${version}/sdk/templates/java-openapi-generator-ignore" "${version}/sdk/java/.openapi-generator-ignore"
   openapi generate -i /specs/src.yaml -g java -t sdk/templates/java -c /sdk/java.yml -o sdk/java --additional-properties=apiPackage=io.qase.client.${version}.api --additional-properties=modelPackage=io.qase.client.${version}.models "${version}"
+
+  # Update models must not start with empty collections: the API reads [] as "remove all",
+  # so an update that sets only the title would also delete steps, tags and attachments.
+  find "${version}/sdk/java/src/main/java/io/qase/client/${version}/models" -name '*Update.java' \
+    -exec perl -pi -e 's/^(  private (?:List|Set|Map)<.+> \w+) = new \w+<>\(\);$/$1;/' {} +
 }
 
 function csharp() {

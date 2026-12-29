@@ -1,0 +1,7 @@
+name: hash
+in: path
+description: Comment hash.
+required: true
+schema:
+  type: string
+  format: uuid

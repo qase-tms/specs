@@ -1,0 +1,73 @@
+patch:
+  operationId: update-review-comment
+  tags: [ reviews ]
+  summary: Update review comment
+  description: |
+    This method allows to update the content and/or the attachments of a
+    review comment. Fields that are not sent keep their current values.
+
+    Returns an error if test case review is disabled in the project settings,
+    or if an attachment hash does not exist or belongs to another project.
+  parameters:
+    - $ref: '../parameters/Code.yaml'
+    - $ref: '../parameters/Id.yaml'
+    - $ref: '../parameters/CommentHash.yaml'
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          $ref: '../schemas/ReviewComment.update.yaml'
+  responses:
+    200:
+      description: A review comment.
+      content:
+        application/json:
+          schema:
+            $ref: '../schemas/responses/ReviewCommentResponse.yaml'
+    400:
+      description: Bad Request.
+    401:
+      description: Unauthorized.
+    402:
+      description: Payment Required.
+    403:
+      description: Forbidden.
+    404:
+      description: Not Found.
+    422:
+      description: Unprocessable Entity.
+    429:
+      description: Too Many Requests.
+
+delete:
+  operationId: delete-review-comment
+  tags: [ reviews ]
+  summary: Delete review comment
+  description: |
+    This method allows to delete a review comment.
+
+    Returns an error if test case review is disabled in the project settings.
+  parameters:
+    - $ref: '../parameters/Code.yaml'
+    - $ref: '../parameters/Id.yaml'
+    - $ref: '../parameters/CommentHash.yaml'
+  responses:
+    200:
+      description: A result.
+      content:
+        application/json:
+          schema:
+            $ref: '../schemas/responses/HashResponse.yaml'
+    400:
+      description: Bad Request.
+    401:
+      description: Unauthorized.
+    402:
+      description: Payment Required.
+    403:
+      description: Forbidden.
+    404:
+      description: Not Found.
+    429:
+      description: Too Many Requests.

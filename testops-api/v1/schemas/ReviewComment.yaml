@@ -1,0 +1,25 @@
+type: object
+properties:
+  hash:
+    type: string
+    format: uuid
+    description: Comment hash, unique identifier of the comment.
+  content:
+    type: string
+    description: Comment text in Markdown.
+  author_uuid:
+    type: string
+    format: uuid
+    description: Author UUID of the comment creator (see `GET /author`).
+  attachments:
+    type: array
+    items:
+      $ref: './Attachment.hash.yaml'
+  created_at:
+    type: string
+    format: date-time
+    example: "2021-12-30T19:23:59+00:00"
+  updated_at:
+    type: string
+    format: date-time
+    example: "2021-12-30T19:23:59+00:00"
